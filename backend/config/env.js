@@ -30,7 +30,9 @@ const SUPPORTED_LANGUAGES = [
 const config = {
   port: parseInt(process.env.PORT, 10) || 5000,
   nodeEnv: process.env.NODE_ENV || 'development',
-  mongoUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/securecode_ai',
+  mongoUri: (process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/securecode_ai')
+    .trim()
+    .replace(/^["']|["']$/g, ''),
   jwtSecret: process.env.JWT_SECRET || (process.env.NODE_ENV === 'production' ? '' : 'dev_only_insecure_secret_change_in_prod'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
