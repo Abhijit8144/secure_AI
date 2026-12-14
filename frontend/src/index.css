@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html.dark body {
+    background-color: #111214;
+    background-image:
+      radial-gradient(at 20% 0%, rgba(226, 229, 234, 0.04) 0px, transparent 50%),
+      radial-gradient(at 85% 15%, rgba(161, 167, 179, 0.03) 0px, transparent 45%);
+    min-height: 100vh;
+    color: #f4f5f7;
+  }
+
+  html:not(.dark) body {
+    background-color: #f3f4f6;
+    background-image:
+      radial-gradient(at 20% 0%, rgba(148, 163, 184, 0.08) 0px, transparent 50%);
+    min-height: 100vh;
+    color: #111827;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/95 dark:bg-[#1a1c20]/95 backdrop-blur-xl border border-slate-200 dark:border-[#2d3038] rounded-2xl shadow-sm dark:shadow-lg transition-colors duration-200;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-200 hover:border-slate-400 dark:hover:border-[#4b5160] hover:shadow-glow-silver;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm
+      bg-gradient-to-b from-[#f4f5f7] via-[#d8dce3] to-[#b5bac4] text-[#111214]
+      border border-[#e2e5ea]/80
+      hover:from-white hover:via-[#e6e9ef] hover:to-[#c7ccd4] active:scale-[0.99]
+      transition-all duration-150 shadow-glow disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm
+      bg-slate-100 text-slate-800 border border-slate-300
+      dark:bg-[#22252b] dark:text-[#e2e5ea] dark:border-[#323640]
+      hover:bg-slate-200 dark:hover:bg-[#2a2e36] dark:hover:border-[#4d5361] transition-all duration-150
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .input-cyber {
+    @apply w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#141619] border border-slate-300 dark:border-[#2d3038]
+      text-slate-900 dark:text-[#f4f5f7] placeholder-slate-400 dark:placeholder-[#7e8490] text-sm
+      focus:outline-none focus:border-slate-500 dark:focus:border-[#a1a7b3] focus:ring-1 focus:ring-slate-400/30 dark:focus:ring-[#c7ccd4]/25
+      transition-all;
+  }
+}
+
+/* Light mode readability adjustments */
+html:not(.dark) .text-white {
+  color: #111827;
+}
+html:not(.dark) .text-slate-300 {
+  color: #374151;
+}
+html:not(.dark) .text-slate-400 {
+  color: #4b5563;
+}
+html:not(.dark) .bg-slate-950\/60,
+html:not(.dark) .bg-slate-950\/70,
+html:not(.dark) .bg-slate-900\/80,
+html:not(.dark) .bg-slate-900\/70 {
+  background-color: rgba(249, 250, 251, 0.92);
+}
+html:not(.dark) .border-slate-800,
+html:not(.dark) .border-slate-800\/80 {
+  border-color: #e5e7eb;
+}
+html:not(.dark) .text-cyan-300 {
+  color: #1f2937;
+}
+html:not(.dark) .text-purple-300 {
+  color: #374151;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #9ca3af;
+  border-radius: 4px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #2d3038;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4b5160;
+}
