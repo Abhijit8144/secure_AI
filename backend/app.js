@@ -26,14 +26,23 @@ const allowedOrigins = config.clientUrl
   .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
+const VERCEL_ORIGIN_REGEX = /^https:\/\/secure[a-z0-9-]*\.vercel\.app$/i;
+
 app.use(
   cors({
     origin: (origin, callback) => {
       const normalized = origin ? origin.replace(/\/+$/, '') : '';
-      if (!origin || allowedOrigins.includes(normalized) || allowedOrigins.includes('*')) {
+      if (
+        !origin ||
+        allowedOrigins.includes(normalized) ||
+        allowedOrigins.includes('*') ||
+        VERCEL_ORIGIN_REGEX.test(normalized)
+      ) {
         return callback(null, true);
       }
-      return callback(new Error(`CORS policy: Origin ${origin} not allowed`));
+      const err = new Error(`CORS policy: Origin ${origin} not allowed`);
+      err.statusCode = 403;
+      return callback(err);
     },
     credentials: true
   })
